@@ -113,7 +113,7 @@ class AccordionController extends ControllerManager {
         // Set the expanded state on the active button.
         active.setAttribute('aria-expanded', 'false');
         // Collapse the associated panel, using 'aria-controls' to specify the desired panel.
-        document.getElementById(active.getAttribute('aria-controls')).setAttribute('hidden', '');
+        document.getElementById(active.getAttribute('aria-controls')).setAttribute('hidden', 'until-found');
 
         // When toggling is not allowed, clean up disabled state.
         if (!this.accordion.allowToggle) {
@@ -136,7 +136,7 @@ class AccordionController extends ControllerManager {
         // Set the expanded state on the triggered button.
         this.trigger.setAttribute('aria-expanded', 'false');
         // Collapse the associated panel, using 'aria-controls' to specify the desired panel.
-        document.getElementById(this.trigger.getAttribute('aria-controls')).setAttribute('hidden', '');
+        document.getElementById(this.trigger.getAttribute('aria-controls')).setAttribute('hidden', 'until-found');
       }
     }
     else {
@@ -155,7 +155,7 @@ class AccordionController extends ControllerManager {
         // Set the initial expanded state on the triggered button.
         this.trigger.setAttribute('aria-expanded', 'false');
         // Collapse the initial associated panels, using 'aria-controls' to specify the desired panel.
-        document.getElementById(this.trigger.getAttribute('aria-controls')).setAttribute('hidden', '');
+        document.getElementById(this.trigger.getAttribute('aria-controls')).setAttribute('hidden', 'until-found');
       }
     }
   }
